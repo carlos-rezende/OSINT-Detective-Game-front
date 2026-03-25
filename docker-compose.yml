@@ -1,0 +1,11 @@
+# Apenas o frontend. A API (osint-game-api) roda em outro repositório / máquina.
+# No build, defina a URL da API, ex.: VITE_API_URL=http://localhost:3001/api
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:3001/api}
+    ports:
+      - "3000:80"

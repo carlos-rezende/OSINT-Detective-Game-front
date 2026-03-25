@@ -1,0 +1,48 @@
+# Dependências
+node_modules/
+
+# Build e cache
+dist/
+dist-ssr/
+*.local
+.vite/
+.cache/
+
+# Variáveis de ambiente (nunca commitar segredos)
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Testes e cobertura
+coverage/
+.nyc_output/
+*.lcov
+
+# IDE / editor
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+*~
+
+# SO
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# PWA / service worker gerado no build
+dev-dist/
+
+# Misc
+*.tsbuildinfo
+.turbo
+.eslintcache

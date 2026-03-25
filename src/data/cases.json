@@ -1,0 +1,138 @@
+[
+  {
+    "id": "funcionario-descuidado",
+    "name": "Funcionário Descuidado",
+    "difficulty": "Iniciante",
+    "linkedCaseId": "phishing-techcorp",
+    "unlockCondition": null,
+    "narrative": "Carlos Mendes, analista de TI da TechCorp, foi reportado por expor credenciais em plataformas públicas. Sua missão é reunir evidências e identificar as informações comprometidas antes que sejam exploradas por atacantes.",
+    "objectives": [
+      { "id": "email", "text": "Descubra as credenciais válidas do alvo", "type": "email" },
+      { "id": "password", "text": "Identifique a senha comprometida", "type": "password" },
+      { "id": "location", "text": "Determine a localização do alvo", "type": "location" }
+    ],
+    "sources": [
+      {
+        "id": "google",
+        "name": "Google",
+        "icon": "🔍",
+        "unlockCondition": null,
+        "searchConfig": {
+          "triggerTerms": ["carlos", "carlos mendes", "techcorp"],
+          "results": [
+            { "url": "techcorp.com/equipe", "title": "TechCorp - Nossa Equipe", "snippet": "Carlos Mendes - Analista de TI. Apaixonado por segurança e café ☕.", "relevant": true },
+            { "url": "instagram.com/carlos.tech", "title": "carlos.tech - Instagram", "snippet": "TI | café | RJ 🇧🇷. Perfil com posts sobre tecnologia.", "relevant": true },
+            { "url": "linkedin.com/in/carlos-mendes-dev", "title": "Carlos Mendes - LinkedIn", "snippet": "Analista de TI na TechCorp. 500+ conexões.", "relevant": false },
+            { "url": "twitter.com/carlos_tech_rj", "title": "Carlos Tech - Twitter", "snippet": "Desenvolvedor, café e RJ. Opiniões minhas.", "relevant": true }
+          ]
+        }
+      },
+      { "id": "instagram", "name": "Instagram", "icon": "📸", "unlockCondition": "found_username", "data": { "username": "carlos.tech", "bio": "TI | café | RJ 🇧🇷", "avatar": "👨‍💻", "posts": [{ "id": 1, "caption": "Café da manhã com vista pro Cristo 🙏 #RioDeJaneiro #TIlife" }, { "id": 2, "caption": "Mais um deploy no ar ☕" }, { "id": 3, "caption": "Workshop de segurança hoje!" }] } },
+      { "id": "github", "name": "GitHub", "icon": "⌗", "unlockCondition": "found_username", "data": { "username": "carlos-mendes", "repos": [{ "name": "projeto-api", "desc": "API interna TechCorp", "lastCommit": "fix login bug" }], "commitDiff": { "file": "auth/login.py", "changes": "- def validate_user(email, password):\n+ def validate_user(email, password):\n    email = email.strip().lower()\n-   user = User.query.filter_by(email=email).first()\n+   user = User.query.filter_by(email=email).first()  # carlos.mendes@techcorp.com test" } } },
+      { "id": "leakdb", "name": "LeakDB", "icon": "⚠", "unlockCondition": "found_email", "data": { "entries": [{ "email": "carlos.mendes@techcorp.com", "password": "carlos123", "source": "phishing_2024", "valid": true }, { "email": "carlos.mendes@techcorp.com.br", "password": "Carlos2024!", "source": "breach_old", "valid": false }, { "email": "joao.silva@mail.com", "password": "senha123", "source": "breach_xyz", "valid": false }] } }
+    ],
+    "hints": [
+      { "level": 1, "text": "Usuários costumam reutilizar usernames em várias plataformas.", "type": "behavioral" },
+      { "level": 2, "text": "Perfis de desenvolvedores podem conter dados sensíveis em código e commits.", "type": "contextual" },
+      { "level": 3, "text": "Verifique commits e arquivos de código. Nem todo vazamento contém dados válidos.", "type": "anti-fake" }
+    ],
+    "answers": { "email": "carlos.mendes@techcorp.com", "password": "carlos123", "location": "Rio de Janeiro" }
+  },
+  {
+    "id": "dev-exposto",
+    "name": "Dev Exposto",
+    "difficulty": "Intermediário",
+    "unlockCondition": "funcionario-descuidado",
+    "narrative": "Ana Costa, desenvolvedora sênior, commitou acidentalmente uma API key em um repositório público. Investigue suas pegadas digitais.",
+    "objectives": [
+      { "id": "email", "text": "Descubra o email profissional", "type": "email" },
+      { "id": "apikey", "text": "Identifique a API key exposta (últimos 8 caracteres)", "type": "apikey" },
+      { "id": "location", "text": "Determine a localização", "type": "location" }
+    ],
+    "sources": [
+      { "id": "google", "name": "Google", "icon": "🔍", "unlockCondition": null, "searchConfig": { "triggerTerms": ["ana costa", "ana costa dev"], "results": [{ "url": "ana-costa.dev", "title": "Ana Costa - Portfolio", "snippet": "Desenvolvedora Full Stack. Baseada em Florianópolis.", "relevant": true }, { "url": "github.com/anacosta-dev", "title": "anacosta-dev - GitHub", "snippet": "Repositories: backend-ecommerce, auth-service", "relevant": true }] } },
+      { "id": "github", "name": "GitHub", "icon": "⌗", "unlockCondition": "found_username", "data": { "username": "anacosta-dev", "repos": [{ "name": "backend-ecommerce", "desc": "API principal", "lastCommit": "fix: remove hardcoded credentials" }], "commitDiff": { "file": "config/.env.example", "changes": "- API_KEY=sk_live_xxxxxxxx\n+ # API_KEY removed - use: ana.dev@company.io - key ends x7f9k2m1" } } },
+      { "id": "leakdb", "name": "LeakDB", "icon": "⚠", "unlockCondition": "found_email", "data": { "entries": [{ "email": "ana.dev@company.io", "password": "DevOps#2024", "source": "github_leak", "valid": true }, { "email": "ana.dev@company.io", "password": "ana123456", "source": "phishing_2024", "valid": false }] } }
+    ],
+    "hints": [
+      { "level": 1, "text": "Portfólios e repositórios públicos revelam username e email profissional.", "type": "behavioral" },
+      { "level": 2, "text": "Arquivos .env e configs podem expor API keys em diffs de commits.", "type": "contextual" },
+      { "level": 3, "text": "Compare fontes de vazamento: phishing e breach têm padrões diferentes.", "type": "anti-fake" }
+    ],
+    "answers": { "email": "ana.dev@company.io", "apikey": "x7f9k2m1", "location": "Florianópolis" }
+  },
+  {
+    "id": "influencer-vazado",
+    "name": "Influencer Vazado",
+    "difficulty": "Avançado",
+    "unlockCondition": "dev-exposto",
+    "narrative": "Lucas Ferreira, influencer de tech, está sendo alvo de doxxing. Múltiplos perfis falsos foram criados. Separe fatos de ficção.",
+    "objectives": [
+      { "id": "email", "text": "Identifique o email principal", "type": "email" },
+      { "id": "phone", "text": "Encontre o número vazado", "type": "phone" },
+      { "id": "location", "text": "Determine a cidade de residência", "type": "location" }
+    ],
+    "sources": [
+      { "id": "google", "name": "Google", "icon": "🔍", "unlockCondition": null, "searchConfig": { "triggerTerms": ["lucas ferreira", "lucasferreira tech"], "results": [{ "url": "instagram.com/lucas.ferreira.tech", "title": "Lucas Ferreira Tech - Instagram", "snippet": "50k seguidores. Tech • Viagens • SP.", "relevant": true }, { "url": "instagram.com/lucas_ferreira_oficial", "title": "Lucas Ferreira - Instagram (verificado)", "snippet": "Perfil verificado. Campinas, SP.", "relevant": false }] } },
+      { "id": "instagram", "name": "Instagram", "icon": "📸", "unlockCondition": "found_username", "data": { "username": "lucas.ferreira.tech", "bio": "Tech • Viagens • SP 🇧🇷 | lucas@techinfluencer.com", "avatar": "📱", "posts": [{ "id": 1, "caption": "Mais um evento em Campinas! #techevents" }, { "id": 2, "caption": "Gravando em São Paulo hoje 🎬" }] } },
+      { "id": "leakdb", "name": "LeakDB", "icon": "⚠", "unlockCondition": "found_email", "data": { "entries": [{ "email": "lucas@techinfluencer.com", "phone": "11987654321", "source": "doxx_2024", "valid": true }, { "email": "lucas.ferreira@gmail.com", "phone": "11999887766", "source": "phishing", "valid": false }, { "email": "lucas@techinfluencer.com", "phone": "11912345678", "source": "breach_old", "valid": false }] } }
+    ],
+    "hints": [
+      { "level": 1, "text": "Influencers costumam deixar contato na bio. Perfis falsos imitam padrões.", "type": "behavioral" },
+      { "level": 2, "text": "Múltiplos perfis? Verifique qual é o oficial e cross-reference com vazamentos.", "type": "contextual" },
+      { "level": 3, "text": "Doxxing mistura dados reais e falsos. Priorize fontes mais recentes e consistentes.", "type": "anti-fake" }
+    ],
+    "answers": { "email": "lucas@techinfluencer.com", "phone": "11987654321", "location": "Campinas" }
+  },
+  {
+    "id": "executivo-alvo",
+    "name": "Executivo Alvo",
+    "difficulty": "Premium",
+    "isPremium": true,
+    "unlockCondition": "influencer-vazado",
+    "linkedCaseId": "phishing-exec",
+    "narrative": "Um whistleblower anônimo entregou um dossiê: Roberto Vasconcelos, diretor financeiro da NexCorp, pode ter cometido irregularidades. Sua missão tem múltiplas etapas: primeiro, reúna todas as evidências públicas sobre Roberto — redes sociais, registros corporativos, vazamentos. Depois, com os dados em mãos, você precisará decidir como proceder. O alvo é cauteloso e exige uma abordagem sofisticada. Cada passo errado pode alertá-lo.",
+    "objectives": [
+      { "id": "email", "text": "Identifique o email corporativo do executivo", "type": "email" },
+      { "id": "company", "text": "Confirme a empresa atual", "type": "text" },
+      { "id": "location", "text": "Determine a sede principal", "type": "location" }
+    ],
+    "sources": [
+      { "id": "google", "name": "Google", "icon": "🔍", "unlockCondition": null, "searchConfig": { "triggerTerms": ["roberto vasconcelos", "nexcorp diretor"], "results": [{ "url": "nexcorp.com/leadership", "title": "NexCorp - Liderança", "snippet": "Roberto Vasconcelos, CFO. 15 anos de experiência em mercados financeiros.", "relevant": true }, { "url": "linkedin.com/in/roberto-vasconcelos-cfo", "title": "Roberto Vasconcelos - LinkedIn", "snippet": "CFO na NexCorp. São Paulo. Formação: FGV, MBA Columbia.", "relevant": true }, { "url": "github.com/roberto-nexcorp", "title": "roberto-nexcorp - GitHub", "snippet": "Repos de análise financeira. NexCorp.", "relevant": true }] } },
+      { "id": "github", "name": "GitHub", "icon": "⌗", "unlockCondition": "found_username", "data": { "username": "roberto-nexcorp", "repos": [{ "name": "finance-dashboard", "desc": "Dashboards internos NexCorp", "lastCommit": "update Q4" }], "commitDiff": { "file": "config/smtp.json", "changes": "// SMTP config\n\"replyTo\": \"roberto.v@nexcorp.com.br\"" } } },
+      { "id": "leakdb", "name": "LeakDB", "icon": "⚠", "unlockCondition": "found_email", "data": { "entries": [{ "email": "roberto.v@nexcorp.com.br", "company": "NexCorp", "source": "breach_2024", "valid": true }, { "email": "r.vasconcelos@gmail.com", "company": "NexCorp", "source": "phishing", "valid": false }] } }
+    ],
+    "hints": [
+      { "level": 1, "text": "Executivos mantêm perfil LinkedIn profissional. Email corporativo segue padrões.", "type": "behavioral" },
+      { "level": 2, "text": "Vazamentos corporativos misturam dados atuais e antigos. Priorize fontes recentes.", "type": "contextual" },
+      { "level": 3, "text": "Após a investigação, use os dados com sabedoria no phishing. O alvo é corporativo e desconfiado.", "type": "anti-fake" }
+    ],
+    "answers": { "email": "roberto.v@nexcorp.com.br", "company": "NexCorp", "location": "São Paulo" }
+  },
+  {
+    "id": "rede-interna",
+    "name": "Rede Interna",
+    "difficulty": "Premium",
+    "isPremium": true,
+    "unlockCondition": "executivo-alvo",
+    "linkedCaseId": "phishing-chain",
+    "narrative": "Você recebeu uma tarefa mais complexa: infiltrar uma rede de contatos de uma startup de segurança. A fundadora, Dra. Helena Moreira, é o pivô. Primeiro, investigue Helena e sua equipe — emails, redes, vazamentos. A operação exige duas fases: coleta de intelligence e depois execução do phishing com decisões táticas. Qual abordagem usar? Urgência pode falhar com profissionais de segurança. Pense como um operador.",
+    "objectives": [
+      { "id": "email", "text": "Encontre o email da fundadora", "type": "email" },
+      { "id": "username", "text": "Identifique o username em redes sociais", "type": "username" },
+      { "id": "location", "text": "Localize a sede da startup", "type": "location" }
+    ],
+    "sources": [
+      { "id": "google", "name": "Google", "icon": "🔍", "unlockCondition": null, "searchConfig": { "triggerTerms": ["helena moreira", "startup segurança"], "results": [{ "url": "securelab.io/about", "title": "SecureLab - Nossa Equipe", "snippet": "Dra. Helena Moreira, fundadora. Especialista em pentest e awareness.", "relevant": true }, { "url": "github.com/helena-moreira", "title": "helena-moreira - GitHub", "snippet": "Contribuições em projetos de segurança open source.", "relevant": true }] } },
+      { "id": "github", "name": "GitHub", "icon": "⌗", "unlockCondition": "found_username", "data": { "username": "helena-moreira", "repos": [{ "name": "awareness-toolkit", "desc": "Ferramentas de treinamento anti-phishing", "lastCommit": "add phishing templates" }], "commitDiff": { "file": "README.md", "changes": "## Contact\nhelena@securelab.io\n\n## Project" } } },
+      { "id": "instagram", "name": "Instagram", "icon": "📸", "unlockCondition": "found_username", "data": { "username": "helena.secure", "bio": "Fundadora @securelab | Conscientização em segurança | BH 🇧🇷", "avatar": "🔒" } },
+      { "id": "leakdb", "name": "LeakDB", "icon": "⚠", "unlockCondition": "found_email", "data": { "entries": [{ "email": "helena@securelab.io", "password": "SecureLab#2024!", "source": "breach_internal", "valid": true }, { "email": "helena.moreira@gmail.com", "password": "helena123", "source": "phishing", "valid": false }] } }
+    ],
+    "hints": [
+      { "level": 1, "text": "Profissionais de segurança têm presença em GitHub e eventos. Email de domínio corporativo.", "type": "behavioral" },
+      { "level": 2, "text": "Cross-reference: GitHub, Instagram, LeakDB. Descartar dados de phishing em vazamentos.", "type": "contextual" },
+      { "level": 3, "text": "Fase 2: Alvos de segurança respondem melhor a autoridade e curiosidade. Evite urgência óbvia.", "type": "anti-fake" }
+    ],
+    "answers": { "email": "helena@securelab.io", "username": "helena-moreira", "location": "Belo Horizonte" }
+  }
+]

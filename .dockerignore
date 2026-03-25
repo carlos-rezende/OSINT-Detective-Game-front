@@ -1,0 +1,11 @@
+node_modules
+dist
+osint-game-api
+*.log
+.env*
+*.test.js
+*.test.jsx
+__tests__
+src/test
+.git
+coverage
